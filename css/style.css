@@ -1,0 +1,127 @@
+/* Student Mental Health System - Styles */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Merriweather:wght@700&display=swap');
+
+:root {
+    --background: hsl(252, 76%, 32%);
+    --foreground: hsl(144, 52%, 51%);
+    --card: hsl(0, 0%, 100%);
+    --card-foreground: hsl(111, 25%, 15%);
+    --primary: hsl(55, 45%, 40%);
+    --primary-foreground: hsl(0, 0%, 100%);
+    --secondary: hsl(200, 30%, 92%);
+    --secondary-foreground: hsl(224, 25%, 20%);
+    --muted: hsl(150, 15%, 93%);
+    --muted-foreground: hsl(200, 10%, 45%);
+    --accent: hsl(38, 70%, 55%);
+    --destructive: hsl(244, 65%, 55%);
+    --border: hsl(168, 20%, 85%);
+    --success: hsl(144, 61%, 19%);
+    --warning: hsl(38, 90%, 50%);
+    --danger: hsl(0, 65%, 55%);
+    --radius: 0.5rem;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; border-color: var(--border); }
+body { font-family: 'Open Sans', sans-serif; background: var(--background); color: var(--foreground); }
+h1, h2, h3, h4 { font-family: 'Merriweather', serif; }
+
+/* Layout */
+.page-container { max-width: 72rem; margin: 0 auto; padding: 2rem 1.5rem; }
+.section-title { font-size: 1.5rem; font-weight: 700; color: var(--foreground); margin-bottom: 1rem; }
+.text-center { text-align: center; }
+
+/* Navbar */
+.navbar { background: var(--primary); padding: 0.75rem 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.navbar-inner { max-width: 72rem; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+.navbar a { color: var(--primary-foreground); text-decoration: none; padding: 0.5rem 0.75rem; border-radius: var(--radius); font-size: 0.875rem; transition: background 0.2s; }
+.navbar a:hover { background: rgba(255,255,255,0.1); }
+.navbar a.active { background: rgba(255,255,255,0.2); font-weight: 600; }
+.navbar .brand { font-weight: 700; font-size: 1.125rem; }
+
+/* Cards */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+
+/* Buttons */
+.btn { display: inline-block; padding: 0.5rem 1rem; border-radius: var(--radius); font-size: 0.875rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: all 0.2s; text-decoration: none; }
+.btn-primary { background: var(--primary); color: var(--primary-foreground); }
+.btn-primary:hover { opacity: 0.9; }
+.btn-outline { background: transparent; border-color: var(--border); color: var(--foreground); }
+.btn-outline:hover { background: var(--muted); }
+.btn-full { width: 100%; }
+.btn-sm { padding: 0.25rem 0.75rem; font-size: 0.75rem; }
+
+/* Forms */
+.form-group { margin-bottom: 1rem; }
+.form-label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.25rem; }
+.form-input { width: 100%; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.875rem; background: var(--background); color: var(--foreground); outline: none; }
+.form-input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(75, 150, 130, 0.2); }
+.form-select { width: 100%; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.875rem; background: var(--background); color: var(--foreground); }
+
+/* Status Badges */
+.badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 600; }
+.badge-safe { background: var(--success); color: white; }
+.badge-warning { background: var(--warning); color: hsl(0, 0%, 10%); }
+.badge-danger { background: var(--danger); color: white; }
+
+/* Grid */
+.grid { display: grid; gap: 1.5rem; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* Tables */
+table { width: 100%; font-size: 0.875rem; border-collapse: collapse; }
+th { text-align: left; padding-bottom: 0.5rem; color: var(--muted-foreground); border-bottom: 1px solid var(--border); }
+td { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+
+/* Alerts */
+.alert { padding: 0.75rem 1rem; border-radius: var(--radius); margin-bottom: 1rem; font-size: 0.875rem; }
+.alert-error { background: hsl(253, 4%, 54%); border: 1px solid hsl(164, 40%, 27%); color: var(--destructive); }
+.alert-success { background: hsl(145, 60%, 95%); border: 1px solid hsl(241, 59%, 70%); color: var(--success); }
+.alert-danger-box { background: hsl(0, 65%, 95%); border: 1px solid hsl(156, 68%, 42%); border-radius: var(--radius); padding: 1rem; margin-bottom: 2rem; }
+
+/* Chat */
+.chat-window { display: flex; flex-direction: column; min-height: 400px; }
+.chat-messages { flex: 1; overflow-y: auto; padding: 0.5rem; }
+.chat-bubble { max-width: 70%; padding: 0.5rem 1rem; border-radius: var(--radius); font-size: 0.875rem; margin-bottom: 0.75rem; }
+.chat-sent { background: var(--primary); color: var(--primary-foreground); margin-left: auto; }
+.chat-received { background: var(--secondary); color: var(--secondary-foreground); }
+.chat-time { font-size: 0.7rem; opacity: 0.7; margin-top: 0.25rem; }
+.chat-input-row { display: flex; gap: 0.5rem; }
+
+/* Assessment options */
+.option-btn { padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--background); cursor: pointer; font-size: 0.875rem; transition: all 0.2s; }
+.option-btn:hover { border-color: var(--primary); }
+.option-btn.selected { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+
+/* Password checks */
+.pw-check { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--muted-foreground); }
+.pw-check.pass { color: var(--success); }
+
+/* Utility */
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.gap-2 { gap: 0.5rem; }
+.gap-4 { gap: 1rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-8 { margin-bottom: 2rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-8 { margin-top: 2rem; }
+.text-sm { font-size: 0.875rem; }
+.text-xs { font-size: 0.75rem; }
+.text-muted { color: var(--muted-foreground); }
+.text-primary { color: var(--primary); }
+.text-danger { color: var(--destructive); }
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+
+/* Footer */
+.footer { background: var(--foreground); color: var(--background); padding: 2rem; text-align: center; font-size: 0.875rem; opacity: 0.8; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .navbar-inner { flex-direction: column; gap: 0.5rem; }
+    .navbar .nav-links { flex-wrap: wrap; justify-content: center; }
+}
